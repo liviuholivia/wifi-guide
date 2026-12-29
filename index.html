@@ -13,7 +13,7 @@
 <style>
 :root{
   --bg:#eef3f9; --surface:#ffffff; --surface2:#e6eef8; --ink:#10233c; --muted:#43597a;
-  --line:#c9d7ea; --brand:#075fc4; --brand-ink:#ffffff; --accent:#00857a; --accent-bg:#dff5f1;
+  --line:#c9d7ea; --brand:#075fc4; --brand-ink:#ffffff; --accent:#006b62; --accent-bg:#dff5f1;
   --warn:#9a4b00; --warn-bg:#fff0dc; --bad:#b42318; --bad-bg:#fdeceb; --good:#067647; --good-bg:#e2f5e9;
   --hero:#0a1f3d; --hero-ink:#f2f8ff; --hero-muted:#b9d2f2; --chip:#173a66;
   --shadow:0 10px 30px rgba(10,40,80,.10); --radius:18px;
@@ -60,7 +60,7 @@ a{color:var(--brand);text-underline-offset:3px}
 @media(max-width:640px){.hero-grid{grid-template-columns:1fr}.signal-art{width:130px;height:130px}}
 
 /* Search + TOC */
-.toolbar{padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.toolbar{display:contents}
 .search-row{display:flex;gap:10px;align-items:stretch;position:sticky;top:0;z-index:30;
   background:var(--bg);padding:12px 0 8px}
 .search-box{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);
@@ -75,7 +75,8 @@ button{font:inherit;cursor:pointer}
   padding:10px 20px;font-weight:700;min-height:52px}
 .btn.secondary{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
 .search-status{margin:8px 2px 0;color:var(--muted);font-size:.95rem;min-height:1.4em}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.toc a.toc-off{opacity:.35;pointer-events:none}
 .toc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;
   background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
 .toc a:hover{border-color:var(--brand);color:var(--brand)}
@@ -627,21 +628,24 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       var d = document.createElement('div');
       d.className = 'chan-bar' + (isMain ? '' : ' overlap');
       var left = (center-1)*slot - slot*1.5;
-      d.style.left = Math.max(0,left) + '%';
-      d.style.width = (slot*4) + '%';
+      var right = left + slot*4;
+      var clampedLeft = Math.max(0,left);
+      d.style.left = clampedLeft + '%';
+      d.style.width = (Math.min(100,right) - clampedLeft) + '%';
       d.textContent = center;
       stage.appendChild(d);
     }
     // show recommended neighbours that would be overlapped
+    // (20MHz channel, 5MHz spacing: overlap only when centres are <4 channels apart)
     RECOMMENDED.forEach(function(r){
-      if(r !== ch && Math.abs(r-ch) < 5) bar(r,false);
+      if(r !== ch && Math.abs(r-ch) < 4) bar(r,false);
     });
     bar(ch,true);
     if(RECOMMENDED.indexOf(ch) !== -1){
       verdict.textContent = 'ערוץ ' + ch + ' — בחירה נכונה. הוא אחד משלושת הערוצים הנקיים (1, 6, 11) ואינו חופף להם.';
       verdict.style.color = 'var(--good)';
     } else {
-      var near = RECOMMENDED.filter(function(r){return Math.abs(r-ch)<5;}).join(' ו־');
+      var near = RECOMMENDED.filter(function(r){return Math.abs(r-ch)<4;}).join(' ו־');
       verdict.textContent = 'ערוץ ' + ch + ' — בחירה גרועה. הוא חופף חלקית לערוץ ' + near +
         ' ויוצר הפרעות גם לעצמכם וגם לשכנים. עברו ל־1, 6 או 11.';
       verdict.style.color = 'var(--bad)';
@@ -685,6 +689,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     var info = dbmInfo(v);
     dbmVal.textContent = v + ' dBm';
     dbmLabel.textContent = info[1];
+    range.setAttribute('aria-valuetext', v + ' dBm — ' + info[1]);
     dbmDesc.textContent = info[2];
     for(var i=0;i<bars.length;i++) bars[i].className = i < info[0] ? 'on' : '';
   }
@@ -765,43 +770,91 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   var noResults = document.getElementById('noResults');
   var sections = Array.prototype.slice.call(document.querySelectorAll('section.searchable'));
   var faqItems = Array.prototype.slice.call(document.querySelectorAll('details.searchable-item'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sectionText = sections.map(function(s){ return normalize(s.textContent); });
+  var faqText = faqItems.map(function(d){ return normalize(d.textContent); });
 
-  function normalize(t){ return t.toLowerCase().replace(/[״"׳']/g,''); }
+  function normalize(t){
+    return t.toLowerCase()
+      .replace(/[\u0591-\u05c7]/g,'')               // niqqud
+      .replace(/[״"׳'־\-–—\s]/g,'')                  // quotes, maqaf, hyphens, spaces: wifi = Wi-Fi
+      .replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ')
+      .replace(/ף/g,'פ').replace(/ץ/g,'צ')           // final letters
+      .replace(/ווייפיי|ווייפי|וויפיי|וויפי|וואיפיי|וואיפי/g,'wifi');
+  }
+  function syncToc(){
+    tocLinks.forEach(function(a){
+      var target = document.querySelector(a.getAttribute('href'));
+      var off = !!(target && target.classList.contains('hidden-by-search'));
+      a.classList.toggle('toc-off', off);
+      if(off){ a.setAttribute('tabindex','-1'); a.setAttribute('aria-hidden','true'); }
+      else { a.removeAttribute('tabindex'); a.removeAttribute('aria-hidden'); }
+    });
+  }
   function applySearch(){
     var q = normalize(input.value.trim());
     clearBtn.hidden = !q;
     if(!q){
       sections.forEach(function(s){ s.classList.remove('hidden-by-search'); });
-      faqItems.forEach(function(d){ d.classList.remove('hidden-by-search'); });
+      faqItems.forEach(function(d){
+        d.classList.remove('hidden-by-search');
+        if(d.dataset.searchOpened){ d.open = false; delete d.dataset.searchOpened; }
+      });
       noResults.classList.remove('show');
       status.textContent = '';
+      syncToc();
       return;
     }
     var visible = 0;
-    sections.forEach(function(s){
-      var hit = normalize(s.textContent).indexOf(q) !== -1;
+    sections.forEach(function(s,i){
+      var hit = sectionText[i].indexOf(q) !== -1;
       s.classList.toggle('hidden-by-search', !hit);
       if(hit) visible++;
     });
-    // inside FAQ section, hide non-matching questions
-    faqItems.forEach(function(d){
-      var hit = normalize(d.textContent).indexOf(q) !== -1;
-      d.classList.toggle('hidden-by-search', !hit);
-      if(hit) d.open = true;
+    // inside FAQ section, hide non-matching questions; if the section matched
+    // only via its heading, keep all questions visible instead of an empty list
+    var faqHits = faqText.map(function(t){ return t.indexOf(q) !== -1; });
+    var anyFaqHit = faqHits.indexOf(true) !== -1;
+    faqItems.forEach(function(d,i){
+      var hit = faqHits[i];
+      d.classList.toggle('hidden-by-search', anyFaqHit && !hit);
+      if(hit && !d.open){ d.open = true; d.dataset.searchOpened = '1'; }
+      if(!hit && d.dataset.searchOpened){ d.open = false; delete d.dataset.searchOpened; }
     });
     noResults.classList.toggle('show', visible === 0);
+    var term = input.value.trim();
     status.textContent = visible === 0
-      ? 'לא נמצאו פרקים התואמים את "' + input.value.trim() + '".'
-      : 'נמצאו ' + visible + ' פרקים התואמים את "' + input.value.trim() + '".';
+      ? 'לא נמצאו פרקים התואמים את "' + term + '".'
+      : visible === 1
+        ? 'נמצא פרק אחד התואם את "' + term + '".'
+        : 'נמצאו ' + visible + ' פרקים התואמים את "' + term + '".';
+    syncToc();
   }
   input.addEventListener('input', applySearch);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && input.value){ input.value = ''; applySearch(); }
+  });
   clearBtn.addEventListener('click', function(){
     input.value = ''; applySearch(); input.focus();
   });
   document.getElementById('searchForm').addEventListener('submit', function(e){
     e.preventDefault();
     var first = document.querySelector('section.searchable:not(.hidden-by-search)');
-    if(first) first.scrollIntoView({behavior:'smooth', block:'start'});
+    if(first){
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      first.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    }
+  });
+
+  /* ---------- Print: expand FAQ answers ---------- */
+  var printOpened = [];
+  window.addEventListener('beforeprint', function(){
+    printOpened = faqItems.filter(function(d){ return !d.open; });
+    printOpened.forEach(function(d){ d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    printOpened.forEach(function(d){ d.open = false; });
+    printOpened = [];
   });
 })();
 </script>
