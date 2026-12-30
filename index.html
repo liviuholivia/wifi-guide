@@ -78,7 +78,7 @@ button{font:inherit;cursor:pointer}
 .search-status{margin:8px 2px 0;color:var(--muted);font-size:.95rem;min-height:1.4em}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .toc a.toc-off{opacity:.35;pointer-events:none}
-.toc a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;
+.toc a{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:6px 14px;border-radius:999px;
   background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
 .toc a:hover{border-color:var(--brand);color:var(--brand)}
 
@@ -126,7 +126,9 @@ tbody th{font-weight:800;white-space:nowrap}
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   tr{border-top:2px solid var(--line);padding:8px 0}
   td,th{border-top:0;padding:6px 16px;white-space:normal}
-  td::before{content:attr(data-label);display:block;font-weight:800;color:var(--muted);font-size:.85rem}
+  td::before{content:attr(data-label);display:block;font-weight:800;color:var(--muted);font-size:.85rem;
+    font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  td.mono{direction:rtl}
   tbody th{font-size:1.1rem;color:var(--brand)}
 }
 
@@ -158,7 +160,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--brand)}
 
 /* Wizard */
 .wiz-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.wiz-btns button{min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid var(--line);
+.wiz-btns button{min-height:52px;max-width:100%;padding:10px 18px;border-radius:14px;border:2px solid var(--line);
   background:var(--surface);color:var(--ink);font-weight:700;text-align:start}
 .wiz-btns button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .steps{counter-reset:step;list-style:none;padding:0;margin:0}
@@ -193,7 +195,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   :root{--bg:#fff;--surface:#fff;--surface2:#eef3f9;--ink:#10233c;--muted:#43597a;--line:#c9d7ea;
     --brand:#075fc4;--brand-ink:#fff;--accent:#006b62;--accent-bg:#eef7f5;--warn:#9a4b00;--warn-bg:#fff7ec;
     --bad:#b42318;--bad-bg:#fdf1f0;--good:#067647;--good-bg:#eef7f1;--shadow:none}
-  .search-row,.search-status,.toc,.chan-btns,.wiz-btns,.skip{display:none!important}
+  .search-row,.search-status,.toc,.chan-btns,.wiz-btns,.skip,input[type=range]{display:none!important}
   body{background:#fff}
   .hero{background:#fff;color:var(--ink);padding:20px 0 8px}
   .hero p.lead{color:var(--muted)}
@@ -215,7 +217,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   <div class="wrap hero-grid">
     <div>
       <h1>מדריך <span class="ltr">Wi-Fi</span> מלא</h1>
-      <p class="lead">למה הקליטה נופלת בחדר השינה, מה ההבדל בין 2.4 ל־5 ול־6GHz, איזה ערוץ לבחור, מתי צריך Mesh ומתי מספיק להזיז את הראוטר מטר אחד — הסבר מפורט, בעברית פשוטה, עם דוגמאות מהשטח ופתרון תקלות צעד אחר צעד.</p>
+      <p class="lead">למה הקליטה נופלת בחדר השינה, מה ההבדל בין 2.4GHz ל־5GHz ול־6GHz, איזה ערוץ לבחור, מתי צריך Mesh ומתי מספיק להזיז את הראוטר מטר אחד — הסבר מפורט, בעברית פשוטה, עם דוגמאות מהשטח ופתרון תקלות צעד אחר צעד.</p>
       <ul class="hero-chips" aria-label="נושאי המדריך">
         <li>תדרים וערוצים</li><li>Wi-Fi 4 עד 7</li><li>מיקום ראוטר</li>
         <li>Mesh מול מגדיל טווח</li><li>אבטחה WPA2/WPA3</li><li>אבחון תקלות</li>
@@ -320,7 +322,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
           <td data-label="6GHz">מכשירים חדשים קרובים לראוטר, עומס כבד</td></tr>
         <tr><th scope="row">זמין מ־</th>
           <td data-label="2.4GHz">כל תקן</td>
-          <td data-label="5GHz">Wi-Fi 5 ומעלה (גם חלק ממכשירי Wi-Fi 4)</td>
+          <td data-label="5GHz">חלק ממכשירי Wi-Fi 4, ונפוץ מ־Wi-Fi 5 ומעלה</td>
           <td data-label="6GHz">Wi-Fi 6E ו־Wi-Fi 7 בלבד</td></tr>
       </tbody>
     </table>
@@ -360,7 +362,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <li>סרקו את הרשתות בסביבה עם אפליקציית ניתוח Wi-Fi (למשל WiFi Analyzer באנדרואיד) או מתוך ממשק הראוטר.</li>
         <li>ב־2.4GHz בחרו מבין 1 / 6 / 11 את הערוץ עם הרשתות החלשות ביותר עליו. רשת שכנים חלשה ( ‎-80dBm) מפריעה הרבה פחות מרשת חזקה (‎-50dBm).</li>
         <li>השאירו רוחב ערוץ <span class="mono">20MHz</span> ב־2.4GHz. רוחב 40MHz בתדר הזה תופס כחצי מהתדר כולו ומגביר הפרעות — בבניין זה כמעט תמיד מזיק.</li>
-        <li>ב־5GHz יש הרבה יותר מקום: רוחב 80MHz הוא ברירת מחדל טובה. ערוצי <span class="mono">DFS</span> (52–144) פנויים יותר משכנים, אבל הראוטר חייב לפנות אותם אם מתגלה שידור מכ"ם — מה שגורם לניתוק קצר. אם חווים ניתוקים מוזרים ב־5GHz, נסו ערוץ נמוך (36–48), שאינו ערוץ DFS.</li>
+        <li>ב־5GHz יש הרבה יותר מקום: רוחב 80MHz הוא ברירת מחדל טובה. ערוצי <span class="mono">DFS</span> (ערוצים 52–64 ו־100–144, לפי המדינה) פנויים יותר משכנים, אבל הראוטר חייב לפנות אותם אם מתגלה שידור מכ"ם — מה שגורם לניתוק קצר. אם חווים ניתוקים מוזרים ב־5GHz, נסו ערוץ נמוך (36–48), שאינו ערוץ DFS.</li>
         <li>הגדרת "ערוץ אוטומטי" בראוטר בודקת בדרך כלל רק בהפעלה. בבניין צפוף, בחירה ידנית אחרי סריקה עדיפה.</li>
       </ol>
       <div class="callout tip"><strong class="title">טיפ מקצועי</strong>
@@ -381,7 +383,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <tr><th scope="row">Wi-Fi 4</th><td data-label="שם טכני" class="mono">802.11n</td><td data-label="תדרים">2.4 / 5GHz</td><td data-label="מהירות תיאורטית">600Mbps</td>
           <td data-label="מה חדש">MIMO — כמה אנטנות במקביל. עדיין נפוץ במכשירים זולים ובית חכם</td></tr>
         <tr><th scope="row">Wi-Fi 5</th><td data-label="שם טכני" class="mono">802.11ac</td><td data-label="תדרים">5GHz בלבד</td><td data-label="מהירות תיאורטית">6.9Gbps</td>
-          <td data-label="מה חדש">ערוצים רחבים (עד 160MHz), MU-MIMO להורדה, Beamforming</td></tr>
+          <td data-label="מה חדש">ערוצים רחבים (עד 160MHz), MU-MIMO להורדה, Beamforming מובנה</td></tr>
         <tr><th scope="row">Wi-Fi 6</th><td data-label="שם טכני" class="mono">802.11ax</td><td data-label="תדרים">2.4 / 5GHz</td><td data-label="מהירות תיאורטית">9.6Gbps</td>
           <td data-label="מה חדש">OFDMA ו־MU-MIMO דו־כיווני — יעילות גבוהה עם הרבה מכשירים, חיסכון בסוללה (TWT), WPA3</td></tr>
         <tr><th scope="row">Wi-Fi 6E</th><td data-label="שם טכני" class="mono">802.11ax + 6GHz</td><td data-label="תדרים">2.4 / 5 / 6GHz</td><td data-label="מהירות תיאורטית">9.6Gbps</td>
@@ -395,7 +397,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       <div class="card"><h3>מה באמת משנה בבית?</h3>
         <p>הקפיצה הגדולה ביותר למשתמש הביתי היא <strong>Wi-Fi 6</strong>: לא בגלל המהירות המרבית, אלא בגלל <span class="mono">OFDMA</span> — היכולת לשרת הרבה מכשירים במקביל בלי שכל אחד יחכה לתורו המלא. בבית עם 30 מכשירים מחוברים ההבדל מורגש היטב. Wi-Fi 7 מרשים, אבל כדי ליהנות ממנו צריך גם מכשירים תומכים וגם חיבור אינטרנט מהיר במיוחד.</p></div>
       <div class="card"><h3>תאימות לאחור — וחוליה חלשה</h3>
-        <p>ראוטר Wi-Fi 7 יעבוד עם טלפון ישן, אבל באותו חיבור תושג רק מהירות התקן הישן. מכשיר אחד איטי ורחוק עלול "לגנוב" זמן אוויר מכולם, כי שידור איטי תופס את הערוץ לזמן ארוך יותר. זו עוד סיבה לחבר מכשירים קבועים בכבל ולהרחיק מכשירים חלשים מהרשת המהירה.</p></div>
+        <p>ראוטר Wi-Fi 7 יעבוד עם טלפון ישן, אבל באותו חיבור תושג רק מהירות התקן הישן. מכשיר אחד איטי ורחוק עלול "לגנוב" זמן אוויר מכולם, כי שידור איטי תופס את הערוץ לזמן ארוך יותר. זו עוד סיבה לחבר מכשירים קבועים בכבל, ולוודא שמכשירים רחוקים לא נשארים מחוברים באות חלש.</p></div>
     </div>
     <div class="callout warn"><strong class="title">שימו לב למספרים על הקופסה</strong>
     סימון כמו <span class="mono">AX3000</span> או <span class="mono">BE9300</span> הוא סכום המהירויות התיאורטיות של כל התדרים יחד. מכשיר בודד מחובר תמיד לתדר אחד (ב־Wi-Fi 7 עם MLO — לכמה), ולכן לעולם לא יקבל את הסכום. השוו ראוטרים לפי מהירות התדר הבודד, מספר האנטנות והזרמים (Streams), ולא לפי המספר הגדול.</div>
@@ -430,7 +432,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     </div>
     <div class="card field"><span class="tag teal">מהשטח</span>
       <h3>דירה עם קירות גבס מול בית עם בטון</h3>
-      <p>קיר גבס מחליש את האות מעט (כ־3dB), קיר בלוקים יותר (כ־6–10dB), ובטון מזוין הרבה יותר (15dB ומעלה). לכן אותה דירה בדיוק במטרים יכולה להסתדר עם ראוטר אחד בבניין חדש עם גבס, ולדרוש Mesh בבית ישן עם קירות עבים. לפני שקונים ציוד — בודקים עוצמת אות בחדר הבעייתי (ראו פרק 8).</p>
+      <p>קיר גבס מחליש את האות מעט (כ־3dB), קיר בלוקים יותר (כ־6–10dB), ובטון מזוין הרבה יותר (15dB ומעלה). לכן דירה באותו גודל בדיוק יכולה להסתדר עם ראוטר אחד בבניין חדש עם גבס, ולדרוש Mesh בבית ישן עם קירות עבים. לפני שקונים ציוד — בודקים עוצמת אות בחדר הבעייתי (ראו פרק 8).</p>
     </div>
   </section>
 
@@ -464,7 +466,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
 
     <div class="grid c2">
       <div class="card"><h3>Backhaul — החיבור בין היחידות</h3>
-        <p>במערכת Mesh, התעבורה בין היחידות נקראת <span class="mono">Backhaul</span>. כשהיא אלחוטית, היא מתחרה על אותו אוויר עם המכשירים שלכם. מערכות <span class="mono">Tri-Band</span> מקדישות תדר שלם לחיבור בין היחידות ולכן מהירות יותר. אבל הפתרון הטוב מכולם הוא <strong>Backhaul קווי</strong>: לחבר את יחידות ה־Mesh בכבל רשת. אם יש בבית נקודות רשת בקירות — נצלו אותן.</p></div>
+        <p>במערכת Mesh, התעבורה בין היחידות נקראת <span class="mono">Backhaul</span>. כשהיא אלחוטית, היא מתחרה על אותו אוויר עם המכשירים שלכם. מערכות <span class="mono">Tri-Band</span> בדרך כלל מקדישות תדר שלם לחיבור בין היחידות ולכן מהירות יותר. אבל הפתרון הטוב מכולם הוא <strong>Backhaul קווי</strong>: לחבר את יחידות ה־Mesh בכבל רשת. אם יש בבית נקודות רשת בקירות — נצלו אותן.</p></div>
       <div class="card"><h3>כמה יחידות ואיפה?</h3>
         <ul>
           <li>דירה עד כ־90 מ״ר עם קירות גבס: ראוטר טוב אחד במרכז לרוב מספיק.</li>
@@ -500,7 +502,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <ul class="check">
           <li><strong>סיסמת Wi-Fi ארוכה</strong> — לפחות 14 תווים, לא שם, לא תאריך, לא מספר טלפון. משפט סיסמה בעברית בתעתיק או באנגלית עובד מצוין.</li>
           <li><strong>לשנות סיסמת מנהל</strong> של הראוטר — לא להשאיר <span class="mono">admin/admin</span>.</li>
-          <li><strong>לכבות WPS</strong> — החיבור בכפתור/קוד PIN נוח אבל פרוץ ידוע.</li>
+          <li><strong>לכבות WPS</strong> — החיבור בכפתור או בקוד PIN נוח, אבל קוד ה־PIN ידוע כפרוץ.</li>
           <li><strong>לעדכן קושחה (Firmware)</strong> של הראוטר — עדכונים סוגרים פרצות.</li>
           <li><strong>רשת אורחים</strong> למבקרים ולמכשירי בית חכם, מופרדת מהמחשבים והטלפונים.</li>
           <li><strong>לכבות ניהול מרחוק</strong> מהאינטרנט אם לא חייבים אותו.</li>
@@ -607,8 +609,8 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
         <li><strong><span class="mono">Channel Width</span> (רוחב ערוץ)</strong> — 20/40/80/160/320MHz. רחב יותר = מהיר יותר, אבל רגיש יותר להפרעות.</li>
         <li><strong><span class="mono">MU-MIMO</span></strong> — שידור לכמה מכשירים במקביל במקום בתור.</li>
         <li><strong><span class="mono">OFDMA</span></strong> — חלוקת הערוץ לתת־ערוצים קטנים לכמה מכשירים בו־זמנית (Wi-Fi 6 ומעלה).</li>
-        <li><strong><span class="mono">Beamforming</span></strong> — כיוון האות לעבר המכשיר במקום לכל הכיוונים שווה.</li>
-        <li><strong><span class="mono">Roaming</span> (נדידה)</strong> — מעבר מכשיר בין נקודות גישה תוך כדי תנועה בבית.</li>
+        <li><strong><span class="mono">Beamforming</span></strong> — כיוון האות לעבר המכשיר במקום לפזר אותו לכל הכיוונים באופן שווה.</li>
+        <li><strong><span class="mono">Roaming</span> (נדידה)</strong> — מעבר של מכשיר בין נקודות גישה תוך כדי תנועה בבית.</li>
         <li><strong><span class="mono">Backhaul</span></strong> — החיבור בין יחידות Mesh או בין נקודות גישה לראוטר.</li>
         <li><strong><span class="mono">DFS</span></strong> — ערוצי 5GHz שמשותפים עם מכ"ם; הראוטר מפנה אותם בעת הצורך.</li>
         <li><strong><span class="mono">RSSI / dBm</span></strong> — עוצמת האות הנקלט. קרוב לאפס = חזק.</li>
@@ -659,7 +661,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     });
     bar(ch,true);
     if(RECOMMENDED.indexOf(ch) !== -1){
-      verdict.textContent = 'ערוץ ' + ch + ' — בחירה נכונה. הוא אחד משלושת הערוצים הנקיים (1, 6, 11) ואינו חופף להם.';
+      verdict.textContent = 'ערוץ ' + ch + ' — בחירה נכונה. הוא אחד משלושת הערוצים הנקיים (1, 6, 11) ואינו חופף לשני האחרים.';
       verdict.style.color = 'var(--good)';
     } else {
       var nearList = RECOMMENDED.filter(function(r){return Math.abs(r-ch)<4;});
@@ -731,7 +733,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     ]},
     { id:'drops', label:'ניתוקים חוזרים', steps:[
       ['האם גם בכבל מתנתק?','אם כן — בעיית תשתית/ספק/ראוטר. תעדו שעות ופנו לספק. אם רק באלחוטי — המשיכו.'],
-      ['בדקו עוצמת אות','ניתוקים באות חלש (‎-75dBm ומטה) הם צפויים. קרבו ראוטר או הוסיפו יחידה.'],
+      ['בדקו עוצמת אות','ניתוקים באות חלש (סביב ‎-75dBm ומטה) הם צפויים. קרבו ראוטר או הוסיפו יחידה.'],
       ['בדקו ערוץ DFS','ניתוק קצר ב־5GHz פעם בכמה שעות עלול להיות מעבר ערוץ בגלל מכ"ם. נסו ערוץ 36–48.'],
       ['כבו חיסכון בחשמל במכשיר','במחשבים ניידים, הגדרת חיסכון בחשמל של כרטיס הרשת גורמת לניתוקים. הגדירו ביצועים מרביים.'],
       ['שכחו את הרשת והתחברו מחדש','במכשיר הבעייתי: "שכח רשת" ואז חיבור מחדש עם הסיסמה. פותר הגדרות תקועות.']
@@ -760,7 +762,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   ];
   var wizBtns = document.getElementById('wizBtns');
   var wizOut = document.getElementById('wizOut');
+  var currentSymptom = SYMPTOMS[0];
   function showSymptom(s){
+    currentSymptom = s;
     var html = '<h3>' + s.label + ' — סדר בדיקות</h3><ol class="steps">';
     s.steps.forEach(function(st){
       html += '<li><strong>' + st[0] + '</strong>' + st[1] + '</li>';
@@ -792,14 +796,26 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
   var sectionText = sections.map(function(s){ return normalize(s.textContent); });
   // index dynamic content too: every troubleshooting symptom and every dBm verdict,
   // not only the one currently on screen
+  var SYMPTOM_KEYWORDS = {
+    dead:'אין קליטה קליטה חלשה חדר מת',
+    slow:'אינטרנט איטי אין אינטרנט',
+    drops:'מתנתק נופל',
+    one:'מכשיר אחד לא מתחבר',
+    pass:'שכחתי סיסמה',
+    evening:'עומס בערב'
+  };
+  function symptomText(sy){
+    return normalize(sy.label + ' ' + (SYMPTOM_KEYWORDS[sy.id] || '') + ' ' +
+      sy.steps.map(function(st){ return st.join(' '); }).join(' '));
+  }
+  var signalStaticText = '';
   sections.forEach(function(sec,i){
     if(sec.id === 'troubleshoot'){
-      sectionText[i] += normalize(SYMPTOMS.map(function(sy){
-        return sy.label + ' ' + sy.steps.map(function(st){ return st.join(' '); }).join(' ');
-      }).join(' '));
+      sectionText[i] += SYMPTOMS.map(symptomText).join('');
     }
     if(sec.id === 'signal'){
-      sectionText[i] += normalize([-30,-50,-60,-70,-80,-90].map(function(v){
+      signalStaticText = sectionText[i];
+      sectionText[i] += normalize('קליטה חלשה ' + [-30,-50,-60,-70,-80,-90].map(function(v){
         var info = dbmInfo(v); return info[1] + ' ' + info[2];
       }).join(' '));
     }
@@ -812,7 +828,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
       .replace(/[״"׳'־\-–—\s]/g,'')                  // quotes, maqaf, hyphens, spaces: wifi = Wi-Fi
       .replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ')
       .replace(/ף/g,'פ').replace(/ץ/g,'צ')           // final letters
-      .replace(/ווייפיי|ווייפי|וויפיי|וויפי|וואיפיי|וואיפי/g,'wifi');
+      .replace(/ווייפיי|ווייפי|וויפיי|וויפי|וואיפיי|וואיפי|וייפיי|וייפי/g,'wifi')
+      .replace(/סיסמאות/g,'סיסמות').replace(/סיסמא/g,'סיסמה')
+      .replace(/נתב/g,'ראוטר').replace(/רפיטר/g,'repeater')
+      .replace(/בלוטות/g,'bluetooth').replace(/מצלמה/g,'מצלמות')
+      .replace(/שיחה/g,'שיחות');
   }
   function syncToc(){
     tocLinks.forEach(function(a){
@@ -827,7 +847,10 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     return tokens.every(function(t){ return text.indexOf(t) !== -1; });
   }
   function applySearch(){
-    var tokens = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    var rawQuery = input.value.trim()
+      .replace(/וויי[\s\-־]*פיי|וואי[\s\-־]*פיי|ויי[\s\-־]*פיי/g,'wifi')
+      .replace(/אקסס\s+פוינט/g,'access point');
+    var tokens = rawQuery.split(/\s+/).map(normalize).filter(Boolean);
     var q = tokens.join('');
     clearBtn.hidden = !input.value;
     if(!q){
@@ -854,9 +877,32 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
     faqItems.forEach(function(d,i){
       var hit = faqHits[i];
       d.classList.toggle('hidden-by-search', anyFaqHit && !hit);
-      if(hit && !d.open){ d.open = true; d.dataset.searchOpened = '1'; }
+      if(hit && !d.open && !d.dataset.searchOpened){ d.open = true; d.dataset.searchOpened = '1'; }
       if(!hit && d.dataset.searchOpened){ d.open = false; delete d.dataset.searchOpened; }
     });
+    // if the match lives in a troubleshooting symptom that is not on screen, show it
+    var troubleSec = document.getElementById('troubleshoot');
+    if(!troubleSec.classList.contains('hidden-by-search') &&
+       !matchesAll(symptomText(currentSymptom), tokens)){
+      for(var si=0; si<SYMPTOMS.length; si++){
+        if(matchesAll(symptomText(SYMPTOMS[si]), tokens)){ showSymptom(SYMPTOMS[si]); break; }
+      }
+    }
+    // if the match lives in a dBm verdict that is not on screen, move the slider to it
+    var signalSec = document.getElementById('signal');
+    if(!signalSec.classList.contains('hidden-by-search') &&
+       !matchesAll(signalStaticText, tokens)){
+      var curInfo = dbmInfo(Number(range.value));
+      if(!matchesAll(normalize(curInfo[1] + ' ' + curInfo[2]), tokens)){
+        var bands = [-30,-50,-60,-70,-80,-90];
+        for(var bi=0; bi<bands.length; bi++){
+          var bInfo = dbmInfo(bands[bi]);
+          if(matchesAll(normalize(bInfo[1] + ' ' + bInfo[2]), tokens)){
+            range.value = bands[bi]; updateDbm(); break;
+          }
+        }
+      }
+    }
     noResults.classList.toggle('show', visible === 0);
     var term = input.value.trim();
     status.textContent = visible === 0
